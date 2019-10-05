@@ -446,7 +446,8 @@ The pages accessible from all pages are as follows:
 
 ###UI drawings for each page
 
-![](https://swpp2019-team14.slack.com/files/UN93PJR9C/FP48Y6414/image_from_ios.jpg)
+
+![](https://files.slack.com/files-pri/TN8MA0C0P-FP48Y6414/image_from_ios.jpg)
 ![](https://swpp2019-team14.slack.com/files/UN93PJR9C/FNP9CFD50/image_from_ios.png)
 ![](https://swpp2019-team14.slack.com/files/UN93PJR9C/FP3U15DAT/image_from_ios.png)
 ![](https://swpp2019-team14.slack.com/files/UN93PJR9C/FP22ZB8MT/image_from_ios.png)
