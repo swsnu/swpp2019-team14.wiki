@@ -429,7 +429,7 @@ _Acceptance Test_:
 ***
 
 
-### User Interface Requirements
+###User Interface Requirements
 
 ![](https://github.com/swsnu/swpp2019-team14/blob/master/1.png)
 ![](https://github.com/swsnu/swpp2019-team14/blob/master/2.png)
