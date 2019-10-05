@@ -430,10 +430,9 @@ _Acceptance Test_:
 
 
 ### User Interface Requirements
-![flowmap](https://swpp2019-team14.slack.com/files/UN93PJR9C/FP40N4ZFH/image_from_ios.png)
 
-![](https://swpp2019-team14.slack.com/files/UN93PJR9C/FP252GB7A/image_from_ios.png)
-
+![](https://github.com/swsnu/swpp2019-team14/blob/master/1.png)
+![](https://github.com/swsnu/swpp2019-team14/blob/master/2.png)
 There are many pages accessible from every page, so we drew separate flows diagram that excludes those pages.
 
 The pages accessible from all pages are as follows:
@@ -447,8 +446,6 @@ The pages accessible from all pages are as follows:
 ###UI drawings for each page
 
 
-![](https://github.com/swsnu/swpp2019-team14/blob/master/1.png)
-![](https://github.com/swsnu/swpp2019-team14/blob/master/2.png)
 ![](https://github.com/swsnu/swpp2019-team14/blob/master/3.png)
 ![](https://github.com/swsnu/swpp2019-team14/blob/master/4.png)
 ![](https://github.com/swsnu/swpp2019-team14/blob/master/5.png)
