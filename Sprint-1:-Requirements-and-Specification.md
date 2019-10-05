@@ -1,6 +1,6 @@
 # Booksbridge
 ## Project Requirements and Specification
-### 04/10/2019, Rev. 1.0 - initial version 
+### 05/10/2019, Rev. 1.0 - initial version 
  
 ### Project Abstract
 
