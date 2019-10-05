@@ -429,7 +429,7 @@ _Acceptance Test_:
 ***
 
 
-###User Interface Requirements
+### User Interface Requirements
 
 ![](https://github.com/swsnu/swpp2019-team14/blob/master/1.png)
 ![](https://github.com/swsnu/swpp2019-team14/blob/master/2.png)
@@ -443,7 +443,7 @@ The pages accessible from all pages are as follows:
 5. Click Logout at the top right of the screen to go to the login page. 
 6. Click your own user page (=my page) at the top right of the screen to go to my page. 
 
-###UI drawings for each page
+### UI drawings for each page
 
 
 ![](https://github.com/swsnu/swpp2019-team14/blob/master/3.png)
