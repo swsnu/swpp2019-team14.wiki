@@ -144,7 +144,10 @@ The functionality and the requirement for each page are as follows.
     * Clicking an user’s profile picture will redirect the user to the user page of the corresponding user.
  
 #### Controller
-Following pictures are the controller design of our service. Here we have included most of the important features. Depending on the actual implementation, the details are subject to change, and it is possible that we add new controllers. </br>
+Following pictures are the controller design of our service. Here we have included most of the important features. Depending on the actual implementation, the details are subject to change, and it is possible that we add new controllers.
+
+***
+
 <img src="https://github.com/swsnu/swpp2019-team14/blob/master/wiki/controller1.JPG" width="45%" height="40%"></img>
 <img src="https://github.com/swsnu/swpp2019-team14/blob/master/wiki/controller2.JPG" width="45%" height="40%"></img>
 <img src="https://github.com/swsnu/swpp2019-team14/blob/master/wiki/controller3.JPG" width="45%" height="40%"></img>
