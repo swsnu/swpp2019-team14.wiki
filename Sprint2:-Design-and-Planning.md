@@ -1,6 +1,6 @@
 # BOOKSBRIDGE
 ## Design and Planning Document
-### 2019/10/14, Rev. 1.0(initial version)
+### 2019/10/18, Rev. 1.0(initial version)
  
 ### Team 14 Members
 배유빈, 송화평, 최한결, 황한메
