@@ -137,7 +137,7 @@ The functionality and the requirement for each page are as follows.
     * If nothing is written, clicking ‘submit’ will trigger nothing.
  
 14. Curation edit (/curation/:user_id/:curation_id/edit)
-     * Identical to curation write, except that existing values are already in the input areas. 
+    * Identical to curation write, except that existing values are already in the input areas. 
  
 15. Curation detail (/curation/:user_id/:curation_id)
     * Clicking a book cover will redirect the user to the corresponding book detail page. 
@@ -216,28 +216,28 @@ The components, attributes, methods of our frontend design are as follows.
     * onClickReview() : Redirect to full of the review.
     * onClickCuration() : Redirect to full of the curation.
     * onEditUserImg() : Call backend api to upload new pic of user profile.
- 
+
 7. User library page
     * onClickManageLibraryButton() : show dialogue box where user can see titles of books of certain library
     * onClickDeleteLibraryButton() : Delete a library from the user’s all libraries.
     * onClickDeleteBookFromLibraryButton() : Delete a book from certain library.
     * onClickAddLibraryButton() : Make a new library
     * onClickBook() : Redirect to the book’s detail page.
- 
-8.Curation list of a user
+
+8. Curation list of a user
     * onClickBook() : Redirect to the book’s detail page.
     * onClickCuration() : Redirect to page of the curation.  
  
-9.Review list of a user
+9. Review list of a user
     * onClickBook() : Redirect to the book’s detail page.
     * onClickReview() : Redirect to page of the review.
  
-10.Create review page
+10. Create review page
     * onClickAddBookButton(): Load a book to write a review on.
     * onClickCreateButton(): The review containing the values of review_title and review_content will be posted to the database.
     * onClickRunOcrButton(): User will be able to upload a picture of a page from the book, and the content of the page will be copied to review_content using machine learning.
  
-11.Edit Review page
+11. Edit Review page
     * onClickEditReviewButton(review_id: number): The database will get a put request with edited review_title and review_content.
  
 12. Review detail page
