@@ -182,18 +182,17 @@ The components, attributes, methods of our frontend design are as follows.
     * onClickBook(book_id: number): redirect to the corresponding book detail page.
     * onClickCuration(curation_id: number): redirect to the corresponding curation detail page
     * onClickUser(user_id: number): redirect to the corresponding user page.
-4-1. Search page(book)
-    * onClickBook(book_id: number): redirect to the corresponding book detail page.
-    * onScrollMoreBooks(): scroll and get more books.
-4-2. Search page(curation)
-    * onClickCuration(curation_id: number): redirect to the corresponding curation detail page.
-    * onScrollMoreCurations(): scroll and get more curations.
-    * onClickBook(book_id: number): redirect to the corresponding book detail page.
-    * onClickUser(user_id: number): redirect to the corresponding user page
- 
-4-3. Search page(user)
-    * onClickUser(user_id: number): redirect to the corresponding user page.
-    * onScrollMoreUsers(): scroll and get more users.
+    1. Search page(book)
+        * onClickBook(book_id: number): redirect to the corresponding book detail page.
+        * onScrollMoreBooks(): scroll and get more books.
+    2. Search page(curation)
+        * onClickCuration(curation_id: number): redirect to the corresponding curation detail page.
+        * onScrollMoreCurations(): scroll and get more curations.
+        * onClickBook(book_id: number): redirect to the corresponding book detail page.
+        * onClickUser(user_id: number): redirect to the corresponding user page
+    3. Search page(user)
+        * onClickUser(user_id: number): redirect to the corresponding user page.
+        * onScrollMoreUsers(): scroll and get more users.
  
 5. Book Detail page
     * onClickAddToLibrary(book_id: number): Store book_id to my library as foreign key.
