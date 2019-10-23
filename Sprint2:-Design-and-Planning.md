@@ -1,6 +1,6 @@
 # BOOKSBRIDGE
 ## Design and Planning Document
-### 2019/10/18, Rev. 1.0(initial version)
+### 2019/10/23, Rev. 1.1
  
 ### Team 14 Members
 배유빈, 송화평, 최한결, 황한메
@@ -289,8 +289,7 @@ The relations between components are as follows.
 |	|/sign_out		|Get signed in user|Log out|X|X
 |	|/user/:id		|Get an specified user info|X|X|X
 | 	|/user/?searchWord=”key”|Get a specified users info|X|X|X
-|Book	|/book		|X|Create new book|X|X
-|	|/book/:id|Get a  specified book|X|X|X
+|Book	|/book/:id|Get a  specified book|X|X|X
 |	|/book/?searchWord=”key”|Get book list by search word|X|X|X
 |Short Review|/review_short|X|Create a new short review|X|X
 |	|/review_short/:id|Get a specified short review|X|Edit a short review|Delete a short review
@@ -314,10 +313,6 @@ The relations between components are as follows.
 ||/curation/?userID=”user_id”|Get curation list by user_id|X|X|X
 |Long Review Comment|/comment/long_review|X|Create a new comment|X|X
 ||/comment/long_review/:id|Get a specified comment|X|Edit a comment|Delete a comment
-|Short Review Comment|/comment/short_review|X|Create a new comment|X|X
-||/comment/short_review/:id|Get a specified comment|X|Edit a comment|Delete a comment
-|Phrase Comment|/comment/phrase|X|Create a new comment|X|X
-||/comment/phrase/:id|Get a specified comment|X|Edit a comment|Delete a comment
 |Curation Comment|/comment/curation|X|Create a new comment|X|X
 ||/comment/curation/:id|Get a specified comment|X|Edit a comment|Delete a comment
 |Library|/library|X|Create a new library|X|X
