@@ -286,7 +286,7 @@ The relations between components are as follows.
 |-------|----------------|----------|----------|-----------|-----------|
 |User	|/sign_up        | X        |Create new user|X|X|
 |	|/sign_in		| X |Log in      |X|X|
-|	|/sign_out		|Get signed in user|Log out|X|X
+|	|/sign_out		|Log out|X|X|X
 |	|/user/:id		|Get an specified user info|X|X|X
 | 	|/user/?searchWord=”key”|Get a specified users info|X|X|X
 |Book	|/book/:id|Get a  specified book|X|X|X
