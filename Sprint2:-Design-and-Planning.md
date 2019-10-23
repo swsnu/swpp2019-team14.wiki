@@ -284,7 +284,7 @@ The relations between components are as follows.
 #### Backend Design
 | Model	| API            | GET      | POST     | PUT       | DELETE    |
 |-------|----------------|----------|----------|-----------|-----------|
-|User	|/sign_up        | X        |Create new user|X|X|
+|User	|/user        | X        |Create new user|X|X|
 |	|/sign_in		| X |Log in      |X|X|
 |	|/sign_out		|Log out|X|X|X
 |	|/user/:id		|Get an specified user info|X|X|X
