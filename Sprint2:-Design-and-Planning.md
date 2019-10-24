@@ -313,6 +313,7 @@ The relations between components are as follows.
 ||/curation/?userID=”user_id”|Get curation list by user_id|X|X|X
 |Long Review Comment|/comment/long_review|X|Create a new comment|X|X
 ||/comment/long_review/:id|Get a specified comment|X|Edit a comment|Delete a comment
+||/comment/long_review/?reviewID="review_id"|Get specified comments by review ID|X|X|X
 |Curation Comment|/comment/curation|X|Create a new comment|X|X
 ||/comment/curation/:id|Get a specified comment|X|Edit a comment|Delete a comment
 |Library|/library|X|Create a new library|X|X
