@@ -316,6 +316,7 @@ The relations between components are as follows.
 ||/comment/long_review/?reviewID="review_id"|Get specified comments by review ID|X|X|X
 |Curation Comment|/comment/curation|X|Create a new comment|X|X
 ||/comment/curation/:id|Get a specified comment|X|Edit a comment|Delete a comment
+||/comment/curation/?curationID="curation_id"|Get specified comments by curation ID|X|X|X
 |Library|/library|X|Create a new library|X|X
 ||/library/:id|Get a specific library|X|Edit a library|Delete a library
 |Follow|/follow/|X|Follow a user|X|X
