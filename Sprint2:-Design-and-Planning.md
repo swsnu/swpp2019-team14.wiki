@@ -17,7 +17,7 @@ Here is the **first draft** of ER(Entity Relationship) diagram for model design.
  
 ![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/er%20diagram.png)
  
-And we changed the model design of our project like below:
+And **we changed the model design of our project like below:**
 
 ![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/new_erd_1217.png)
 
