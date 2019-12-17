@@ -12,8 +12,8 @@ Below is simple drawing of the system architecture of our service. We included m
 
 **Below is the complete drawing of our service after implementation and deployment:**
 
- ![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/screenshots/system.png)
- 
+
+ ![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/screenshots/system.png) 
 Details of above architecture will be explained in the following sections.
  
 ### Model
