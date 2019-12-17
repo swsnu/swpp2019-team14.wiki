@@ -27,20 +27,20 @@ We are planning to utilize above ER diagram to implement actual database in Djan
 ![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/2.png)
  
 The functionality and the requirement for each page are as follows.
-1. Sign in page (‘/sign-in’)
+1. Sign in page (/sign-in)
     * Sign in a user.
     * Get ‘username’, ‘password’ as user inputs, and auto_login as option.
     * If auto_login is set, it will save the sign-in information in the user's local computer as cookie.
     * Navigate to the main feed page if ‘submit’ button is pressed authentication is processed normally.
     * This page is the only page accessible to the users who are not yet signed in (Not signed-in users will be redirected to the sign in page with no exception).
  
-2. Sign up page(‘/sign-up’) 
+2. Sign up page(/sign-up) 
     * Sign up a new user.
     * Get ’email’, ’id’, ‘username’, ’nickname’, ‘password’ as user inputs
     * If the user clicks ‘sign up’, the user will be navigated to the sign in page.
     * If the user inputs does not satisfy sign up conditions, a warning will pop up.
  
-3. Main page(‘/main’)
+3. Main page(/main)
     * In main page, latest articles appear in latest order. 
     * Short reviews and phrase reviews will be shown intact, but long reviews will be truncated. Truncated long reviews has ‘More’ button in lower right part of the feed to navigate the user to the detail page.
     * In lower part of each feed, there is an icon which indicates ’like’ of each review. Next to it is a number which shows the number of likes it has.
@@ -52,7 +52,7 @@ The functionality and the requirement for each page are as follows.
     * User can perform search using the search bar on the top of the page. If a search request is sent, the user will be redirected to the search page.
     * The page adopts infinite scroll. If reached the bottom, a constant amount of feeds (10 of them) will be fed to the page. 
  
-4. Search(‘/result/search=:keyword/:page‘)
+4. Search(/result/search=:keyword/:page)
     * If the search keyword is put in, the result will be shown in three sections: books, users, curations. More results can be shown by clicking the pagination below.  
     * If pagination button in book section is clicked, the user will be redirected to the corresponding paginated page. (‘/result/search=:keyword/:page’)
     * If a specific book cover is clicked, the user will be redirected to the book detail page (/book/:book_id). If a specific user profile picture is clicked, the user will be redirected to the user page (/page/:user_id), and if a specific curation is clicked, the user will be redirected to the curation detail page (/curation/:curation_id).
@@ -63,25 +63,22 @@ The functionality and the requirement for each page are as follows.
     * On the upper part of the detail page is shown basic description on the book provided by Kakao Book API. (title, author, published date, publisher, isbn)
     * Right beneath the description part are 'create review' button, 'add to library' button, and 'like a book' button. Clicking 'create review' button will redirect the user to the corresponding create review page. Clicking 'add to library' button will pop up a modal where user can add the book to a library, or even create a new one if needed. Clicking 'like a book' button will 'like' the book and subscribe it.
     * There are 4 tabs on the lower part of the page. They are Summary, Long Review, Short Review, and Phrase. Summary tab shows the summary information retrieved from the API. Long Review, Short Review, Phrase tab show the list of the corresponding reviews on the book.
-
-    * In the short review, list of short review appears. Sorting in latest/most liked order is available. Short reviews are not truncated. Other people can click heart icon to ‘like’ the review.
-    * If the short review is created by the user him/herself, edit/delete button will appear.
-    * If short review write button is clicked, a dialog box will pop up, where text can be written. Clicking confirm button will complete the writing. Clicking edit button will trigger the same routine. Unless confirm button is clicked while editing, the result will not be applied. 
-    * There is a 140 characters limit. Writing beyond this limit is impossible.
-    * In the phrase tab is shown the list of phrases created by users. Sorting in latest/most liked order is available. Short reviews are not truncated. Other people can click heart icon to ‘like’ the review.
-    * If the phrase review is created by the user him/herself, edit/delete button will appear.
-    * If the short review is created by the user him/herself, edit/delete button will appear.
-    * If phrase write button is clicked, a dialog box will pop up, where text can be written. Clicking confirm button will complete the writing. Clicking edit button will trigger the same routine. Unless confirm button is clicked while editing, the result will not be applied. 
+    * For all reviews, there will be 'like' button and number of the 'likes' each review has. Clicking it will 'like' or 'unlike' the review.
+    * For all reviews, if the user is same as the writer of the review, edit/delete button will appear.
     * For all reviews, profile pictures, usernames, IDs of users will appear. If a profile picture is clicked, the user will be redirected to the user page. 
+    * For long reviews, clicking the review will redirect the user to the corresponding review detail page.
  
-6. User page (page/:user_id/)
-    * User profile is shown here: components such as profile picture, user name, introduction are here. If the owner of the user page is the user him/herself, there will be edit button, and if not, ‘follow’ button. 
-    * Reviews created by the owner of the page is shown here. 
+6. User page (page/:username/)
+    * On the upper part of the user page is shown the profile picture, username, nickname, introduction text and follow information. if the owner of the user page is the user him/herself, there will be an edit button.
+    * Clicking the follow information pops up a modal that shows who followed the owner of the page, and whom the owner of the page is following.
+    * Clicking the edit button enables the user to edit his/her profile. Users can edit their profile picture, nickname, and introduction text.
+    * On the lower part of the user page is shown the list of reviews and curations that the owner created, and list of books, reviews, and curations that the owner liked. Clicking each of them will trigger to do the appropriate action for each components.
  
-7. Library (page/:user_id/library/)
-    * Clicking ‘create a curation’ button will trigger creating curation procedure.
-    * Clicking ‘add a library’ button will trigger creating library procedure.
-    * Clicking ‘manage’ button will trigger a dialog box to pop up, where deleting books is possible. 
+7. Library (page/:username/library/)
+    * This page shows the list of libraries the user has created.
+    * Each library has edit/delete button, and shows up to 5 books the library contains, in the timely order.
+    * Clicking ‘create a library’ button will pop up a modal where user can make a library, where an input to the library name and another modal button called 'Select book' resides. Clicking the 'Select book' button will again pop up another modal where user can search for books to add a book to the library the user is creating. Added books will be shown in the modal. If user wishes to delete a book from the library currently being created, user can simply click 'x' button.
+    * Clicking a book cover from each library will trigger the user to be redirected to the following book detail page.
  
 8. Curation list for an user (page/:user_id/curation-list)
     * Clicking ‘More’ in a curation will redirect the user to the corresponding curation detail.
