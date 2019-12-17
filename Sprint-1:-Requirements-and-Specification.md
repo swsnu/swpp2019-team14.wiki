@@ -1,6 +1,7 @@
 # Booksbridge
 ## Project Requirements and Specification
-### 05/10/2019, Rev. 1.0 - initial version 
+### Oct/05/2019, Rev. 1.0 - initial version 
+### Dec/17/2019, Rev. 2.0 - updated version
  
 ### Project Abstract
 
@@ -443,17 +444,14 @@ The pages accessible from all pages are as follows:
 5. Click Logout at the top right of the screen to go to the login page. 
 6. Click your own user page (=my page) at the top right of the screen to go to my page. 
 
-### UI drawings for each page
+### UI screenshots 
 
-
-![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/3.png)
-![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/4.png)
-![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/5.png)
-![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/6.png)
-![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/7.png)
-![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/8.png)
-![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/9.png)
-![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/10.png)
-![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/11.png)
-![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/12.png)
-![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/13.png)
+![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/screenshots/main.png)
+![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/screenshots/search.png)
+![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/screenshots/book_detail.png)
+![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/screenshots/library.png)
+![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/screenshots/curation_main.png)
+![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/screenshots/make_curation.png)
+![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/screenshots/make_curation_.png)
+![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/screenshots/make_curation_modal.png)
+![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/screenshots/user_page.png)
