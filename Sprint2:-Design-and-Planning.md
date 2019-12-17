@@ -157,117 +157,65 @@ The components, attributes, methods of our frontend design are as follows.
  
 #### Frontend Algorithm
 1. Sign In page
-    * onClickSignInButton() : User data in email and password input area are sent to be matched with information in the user database.
+    * onClickSignInButton() : User data in username and password input area are sent to be matched with information in the user database.
+    * onToggleAutoLogin() : User may toggle whether to use auto login or not.
 2. Sign Up page
-    * onClickSignUpButton() : User data with email and password input will be stored at the database.
+    * onClickSignUpButton() : User data with email, username, password,  and nickname input will be stored at the database.
 3. Main page
-    * onClickAddHeartToCuration(curation_id:number): If clicked when ‘like’ is not yet clicked, the curation will be ‘liked’, and when ‘like’ is already clicked, the short review will not be ‘liked’.
-    * onClickReview(review_id: number): redirect to the corresponding review detail page
-    * onClickCuration(curation_id): redirect to the corresponding curation detail page
-    * onClickUser(user_id: number): redirect to the corresponding user page
-    * onClickBook(book_id: number): redirect to the corresponding book detail page
-    * onClickCurationMain(): redirect to the curation main page
+    * onClickLikeArticleButton(like_or_not, id) : If clicked when ‘like’ is not yet clicked, the article will be ‘liked’, and when ‘like’ is already clicked, the article will not be ‘liked’.
+    * fetchMoreData() : Will fetch more reviews into the main feed.
  
 4. Search page
-    * onClickSearchBookButton(): shows only book results.
-    * onClickSearchCurationButton(): shows only curation results.
-    * onClickSearchUserButton(): shows only user results.
-    * onClickBook(book_id: number): redirect to the corresponding book detail page.
-    * onClickCuration(curation_id: number): redirect to the corresponding curation detail page
-    * onClickUser(user_id: number): redirect to the corresponding user page.
-    1. Search page(book)
-        * onClickBook(book_id: number): redirect to the corresponding book detail page.
-        * onScrollMoreBooks(): scroll and get more books.
-    2. Search page(curation)
-        * onClickCuration(curation_id: number): redirect to the corresponding curation detail page.
-        * onScrollMoreCurations(): scroll and get more curations.
-        * onClickBook(book_id: number): redirect to the corresponding book detail page.
-        * onClickUser(user_id: number): redirect to the corresponding user page
-    3. Search page(user)
-        * onClickUser(user_id: number): redirect to the corresponding user page.
-        * onScrollMoreUsers(): scroll and get more users.
+    * handlePaginationChange(e, activePage) : Will change the page in the search page.
  
 5. Book Detail page
-    * onClickAddToLibrary(book_id: number): Store book_id to my library as foreign key.
-    * OnClickPhraseDelete(phrase_id: number): Delete phrase_id from the database.
-    * OnClickPhraseEdit(phrase_id: number): A prompt pops up, where phrase_id will be amended with edit input.
-    * onClickShortReviewDelete(review_id: number): Delete review_id of short review from the database.
-    * onClickShortReviewEdit(review_id: number): A prompt pops up, where review_id of short review will be amended with edit input.
-    * OnClickAddHeartToShortReview(review_id: number): If clicked when ‘like’ is not yet clicked, the short review will be ‘liked’, and when ‘like’ is already clicked, the short review will not be ‘liked’.
-    * OnClickAddHeartToPhrase(phrase_id: number): If clicked when ‘like’ is not yet clicked, the phrase review will be ‘liked’, and when ‘like’ is already clicked, the phrase review will not be ‘liked’.
+    * onClickLikeBookButton(like_or_not, isbn) : Will like/unlike book.
+    * OnCreateReview() : Will redirect the user to the review create page.
+    * likeHandler(like_or_not, article_id) : Will like/unlike review.
+    * deleteHandler(article_id, type) : Deletes an article represented by article_id and type. 
  
- 
-6. User mypage
-    * onClickProfileEditButton() : show prompt that users can edit their profile name & comment.
-    * onClickFollowButton() : If user A click this button on user B’s page, user A becomes user B’s follower.
-    * onClickShowLibraryButton() : Redirect to a user’s library list page.
-    * onClickShowCurationButton() : Redirect to a user’s curation list page.
-    * onClickShowReviewButton() : Redirect to a user’s review list page.
-    * onClickLogoutButton() : Set user’s logged_in status to false and redirect to sign in page.
-    * onClickBook() : Redirect to the book’s detail page.
-    * onClickReview() : Redirect to full of the review.
-    * onClickCuration() : Redirect to full of the curation.
-    * onEditUserImg() : Call backend api to upload new pic of user profile.
+6. User page
+    * deleteHandler(article_id) : This function will delete an article represented by article_id.
+    * deleteCurationHandler(curation_id) : This function will delete a curation represented by curation_id.
+    * handleReviewPaginationChange(e, activePage) : Will change the review page.
+    * handleCurationPaginationChange(e, activePage) : Will change the curation page.
+    * handleBookPaginationChange(e, activePage) : Will change the book page.
+    * handleBookmarkPaginationChange(e, activePage) : Will change the bookmark page.
 
-7. User library page
-    * onClickManageLibraryButton() : show dialogue box where user can see titles of books of certain library
-    * onClickDeleteLibraryButton() : Delete a library from the user’s all libraries.
-    * onClickDeleteBookFromLibraryButton() : Delete a book from certain library.
-    * onClickAddLibraryButton() : Make a new library
-    * onClickBook() : Redirect to the book’s detail page.
-
-8. Curation list of a user
-    * onClickBook() : Redirect to the book’s detail page.
-    * onClickCuration() : Redirect to page of the curation.  
+7. library page
+    * openConfirm() : Depricated.
+    * closeConfirm() : Depricated.
+    * onDeleteLibrary(library_id) : Will delete the library indicated by library_id.
  
-9. Review list of a user
-    * onClickBook() : Redirect to the book’s detail page.
-    * onClickReview() : Redirect to page of the review.
- 
-10. Create review page
-    * onClickAddBookButton(): Load a book to write a review on.
+9. Create review page
     * onClickCreateButton(): The review containing the values of review_title and review_content will be posted to the database.
-    * onClickRunOcrButton(): User will be able to upload a picture of a page from the book, and the content of the page will be copied to review_content using machine learning.
+    * radioHandler(event) : This function will set the review type in the state.
+    * confirm_open() : This function will check the validity of inputs in the page, and if it passes, it will set the boolean 'confirm' value in the state to be true. If not, it will send alert to the user.
+    * confirm_close() : This will set the 'confirm' value to false.
  
-11. Edit Review page
+10. Edit Review page
     * onClickEditReviewButton(review_id: number): The database will get a put request with edited review_title and review_content.
  
-12. Review detail page
-    * onClickUser(user_id: number): The page will be redirected to the userpage of user_id.
-    * onClickBook(book_id: number): The page will be redirected to the book detail page of book_id.
-    * onClickCreateCommentButton(): The comment with the value in comment_content will be stored at the database.
-    * onClickEditReviewButton(review_id: number): The page will be redirected to the review edit page of book/:book_id/:review_id/edit.
-    * onClickDeleteReviewButton(review_id: number): The database will get a delete request with body containing review_id.
+11. Review detail page
+    * onClickLikeArticleButton(like_or_not, id) : This function will like/unlike the article.
  
-13. Curation main page
-    * onClickBook(book_id: number): redirect to the corresponding book page.
-    * onClickCuration(curation_id: number): redirect to the corresponding curation page.
-    * onClickUser(user_id: number): redirect to the user page.
-    * onScrollMoreCurations(): scroll and get more curation.
-    * onClickCreateCuration(): redirect to the create curation page.
+12. Curation main page
+    * fetchMoreData() : Will call asynchronous function 'fetchMore'.
+    * fetchMore() : Asynchronously fetch more curations into the main feed.
+    * likeHandler(like_or_not, curation_id) : Will like/unlike the curation indicated by curation_id.
  
-14. Create Curation page
-    * onClickAddLibraryButton(): add books in the library to the curation book list.
-    * onClickAddBookButton(): add book that is not in the library to the list.
-    * onClickCompleteBooklistButton(): fix list of books and close the dialog box and proceed to comment.
-    * onClickCreateCurationButton(): submit the curation and redirect the user to the curation detail page
-15. Edit Curation page
-    * onClickAddLibraryButton(): add books in the library to the curation book list.
-    * onClickAddBookButton(): add book that is not in the library to the list.
-    * onClickCompleteBooklistButton(): fix list of books and close the dialog box and proceed to comment.
-    * onClickEditCurationButton(): edit the curation and redirect the user to the curation detail page
-16. Curation Detail page
-    * onClickBook(book_id: number): redirect to the corresponding book page.
-    * onClickUser(user_id: number): redirect to the user page.
-    * onClickCommentConfirmButton(): submit the comment.
-    * onClickEditCommentButton(comment_id: number): edit the comment.
-    * onClickDeleteCommentButton(comment_id: number): delete the comment.
-    * onClickEditCurationButton(curation_id: number): redirect to curation edit page.
-    * onClickDeleteCurationButton(curation_id: number): delete the curation.
+13. Create Curation page
+    * onClickCreateButton() : This function will check the validity of the input data. If it is valid, it will post/edit the curation accordingly. If not, it will send alert to the user.
+    * onEdit() : This asynchronous function will wait for the curation to be loaded, and initialize the inputs with the loaded curation. This is called only when editing.
+
+14. Curation Detail page
+    * likeHandler(like_or_not, curation_id) : Will like/unlike the curation indicated by curation_id.
+    * handleDeleteCuration() : This will delete the current curation and redirect the user to the curation main page.
+    * handleEditCuration() : This will redirect the user to the curation edit page.
  
-17. Header	 	 	
-    * onSearch(keyword: string) : The keyword will be sent to search API, get the result, and redirect to the search result page.
-    * onClickUser(user_id: number) :	Redirect to the user page of user_id.
+15. Header	 	 	
+    * onSearch() : The search keyword will be sent to search API, get the result, and redirect to the search result page.
+    * onClickProfile() : Redirect to the user page of user_id.
  
  
 #### Frontend Relations
