@@ -6,9 +6,13 @@
 배유빈, 송화평, 최한결, 황한메
  
 ### System Architecture
-Below is simple drawing of the system architecture of our service. We included major components, and excluded trivial features in View and trivial tables in Model. One thing to note is that we are planning to use Naver Book API or Daum Book API to get search results when user search a book. 
+Below is simple drawing of the system architecture of our service. We included major components, and excluded trivial features in View and trivial tables in Model. One thing to note is that we serd Kakao Book API to get search results when user search a book. 
  
 ![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/system%20architecture.png)
+
+**Below is the complete drawing of our service after implementation and deployment:**
+
+ ![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/screenshots/system.png)
  
 Details of above architecture will be explained in the following sections.
  
