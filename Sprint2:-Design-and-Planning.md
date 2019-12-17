@@ -283,19 +283,12 @@ Below is the original plan for implementation. There were some changes during th
 | Create review  | User can cite book content by using OCR feature				| 3	       | 180	    | 6	     | 황한메		|
  
  
-#### Testing Plan
-1. Unit testing
-  Every components and modules are subject to testing. By using the frameworks listed beneath, we will test implemented components and modules for each sprint. The test code coverage is expected to be higher than 70%. We plan to start unit testing from sprint 3.
-    * React: Enzyme, Jest
-    * Django: Python unit test
- 
-2. Functional Testing
-  All APIs are subject to testing. By using the frameworks listed beneath, we will test the APIs on every possible functionalities they have. We plan to start functional testing from sprint 4.
-    * React: Enzyme, Jest
-    * Django: Python unit test
- 
-3. Acceptance & Integration Testing
-  For acceptance testing, we will use Cucumber. Using the user stories written in sprint 1, we plan to start acceptance testing from sprint 5. Tool for acceptance testing For Integration testing, we will use 
-    * Acceptance testing: Cucumber
-    * Integration testing: subject to change
+#### Testing
+1. Alpha testing
+  We have tested our project using the followings:
+  * Frontend: Enzyme, Jest
+  * Backend: Python unit test
+
+2. Beta testing
+  We have tested our project before releasing by inviting our friends and families to our service, finding out numerous bugs and abnormal functionalities.
 
