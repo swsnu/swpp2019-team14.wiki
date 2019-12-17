@@ -1,6 +1,6 @@
 # BOOKSBRIDGE
 ## Design and Planning Document
-### 2019/10/23, Rev. 1.1
+### 2019/12/17, Rev. 2.0
  
 ### Team 14 Members
 배유빈, 송화평, 최한결, 황한메
@@ -27,33 +27,32 @@ We are planning to utilize above ER diagram to implement actual database in Djan
 ![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/2.png)
  
 The functionality and the requirement for each page are as follows.
-1. Sign in page (‘/login’)
+1. Sign in page (‘/sign-in’)
     * Sign in a user.
-    * Get ‘id’, ‘password’ as user inputs.
-    * Navigate to the main feed page if ‘submit’ button is pressed.
-    * This page is the only page accessible to the users who are not yet signed in (Not signed in users will be redirected to the sign in page with no exception).
+    * Get ‘username’, ‘password’ as user inputs, and auto_login as option.
+    * If auto_login is set, it will save the sign-in information in the user's local computer as cookie.
+    * Navigate to the main feed page if ‘submit’ button is pressed authentication is processed normally.
+    * This page is the only page accessible to the users who are not yet signed in (Not signed-in users will be redirected to the sign in page with no exception).
  
-2. Sign up page(‘/signup’) 
+2. Sign up page(‘/sign-up’) 
     * Sign up a new user.
-    * Get ‘id’, ‘username’, ‘password’ as user inputs
-    * If the user clicks ‘duplicate check’, id and username will be checked for duplicates.
-    * If the user clicks ‘submit’, the user will be navigated to the sign in page.
+    * Get ’email’, ’id’, ‘username’, ’nickname’, ‘password’ as user inputs
+    * If the user clicks ‘sign up’, the user will be navigated to the sign in page.
     * If the user inputs does not satisfy sign up conditions, a warning will pop up.
  
 3. Main page(‘/main’)
-    * In main page, latest articles (including curations, reviews) of the following users including the user him/herself appear in latest order. 
-    * Short reviews and phrase reviews will be shown intact, but long reviews and curations will be truncated. Truncated long reviews and curations has ‘More’ button in lower right part of the feed to navigate the user to the detail page.
-    * In lower part of each feed, there are heart icon and comment icon with the number of them respectively. 
+    * In main page, latest articles appear in latest order. 
+    * Short reviews and phrase reviews will be shown intact, but long reviews will be truncated. Truncated long reviews has ‘More’ button in lower right part of the feed to navigate the user to the detail page.
+    * In lower part of each feed, there is an icon which indicates ’like’ of each review. Next to it is a number which shows the number of likes it has.
     * If heart icon is pressed, it is considered to be ‘liked’
-    * If comment icon is pressed, the user will be redirected to the detail page of the feed to be able to see the comment list.
     * If profile picture of the user who owns the feed is pressed, the user will be redirected to the user page.
     * If ‘write review’ banner underneath the search bar is clicked, the user will be redirected to review write page.
     * If ‘curation’ banner underneath the search bar is clicked, the user will be redirected to curation main page.
     * If the logo on upper left part of the page is clicked, the user will be redirected to the main page. Naturally, if the button is pressed on the main page, it will work the same as refreshing.
     * User can perform search using the search bar on the top of the page. If a search request is sent, the user will be redirected to the search page.
-    * The page adopts infinite scroll. If reached the bottom, a constant amount of feeds will be fed to the page. 
+    * The page adopts infinite scroll. If reached the bottom, a constant amount of feeds (10 of them) will be fed to the page. 
  
-4. Search(‘/result/search=“keyword”)
+4. Search(‘/result/search=“keyword”/"page"‘'')
     * If the search keyword is put in, the result will be shown in three sections: books, curations, users. Unless ‘More’ button is clicked, up to 3 articles will be shown for each section.  
     * If ‘More’ button in book section is clicked, the user will be redirected to the book search page. (‘/result/search=“keyword”/book’)
     * In the same manner, if ‘More’ button in curation or user section is clicked, the user will be redirected to the curation search page (‘/result/search=“keyword”/curation’) or the user search page (‘/result/search=“keyword”/user’) respectively.
