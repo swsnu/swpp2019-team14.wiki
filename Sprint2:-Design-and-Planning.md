@@ -13,10 +13,16 @@ Below is simple drawing of the system architecture of our service. We included m
 Details of above architecture will be explained in the following sections.
  
 ### Model
-Here is ER(Entity Relationship) diagram for model design.
+Here is the **first draft** of ER(Entity Relationship) diagram for model design.
  
 ![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/er%20diagram.png)
  
+And we changed the model design of our project like below:
+
+![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/new_erd_1217.png)
+
+We merged Long Review, Short Review and Phrase into Article, and differentiated between these three with boolean fields. Also we added Profile and Alarm Model. One thing to note about ArticleComment and CurationComment is that we implemented them by inheriting from Comment Model.
+
 We use Crow Feet style to the draw ER diagram, and the notations mean as follows. (http://www2.cs.uregina.ca/~bernatja/crowsfoot.html)
 ![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/crowfeet.png)
  
