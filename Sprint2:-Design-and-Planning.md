@@ -26,7 +26,7 @@ We merged Long Review, Short Review and Phrase into Article, and differentiated 
 We use Crow Feet style to the draw ER diagram, and the notations mean as follows. (http://www2.cs.uregina.ca/~bernatja/crowsfoot.html)
 ![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/crowfeet.png)
  
-We are planning to utilize above ER diagram to implement actual database in Django. So it is safe to say that information above represents each table in database, except that we have only included central fields and it’s possible to add new fields if necessary. We have shown cardinality between tables(mainly one-to-many), and the exact locations of lines show the relationship between primary keys and foreign keys between tables. 
+We have shown cardinality between tables(mainly one-to-many), and the exact locations of lines show the relationship between primary keys and foreign keys between tables. We utilized above ER diagram to implement actual database in Django. 
  
 ### View
 ![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/1.png)
