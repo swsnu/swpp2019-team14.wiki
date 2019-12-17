@@ -223,7 +223,7 @@ The relations between components are as follows.
 ![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/components_arrows.png)
  
 #### Backend Design
-** There were significant changes in the API design (especially urls and Article). Below is updated version: **
+**There were significant changes in the API design (especially urls and Article). Below is updated version:**
 
 | Model	| API            | GET      | POST     | PUT       | DELETE    |
 |-------|----------------|----------|----------|-----------|-----------|
@@ -252,10 +252,10 @@ The relations between components are as follows.
 ||/comment/curation/:comment_id/|Get a specified comment|X|Edit a comment|Delete a comment
 |Library|/libraries/|Get whole libraries|X|X|X
 ||/library/:library_id|Get a specific library|Create a new library|Edit a library|Delete a library
-|        Follow   |/follow/:user_id/ |Get follow info|Post follow|X|Delete follow 
+|        Follow   |/follow/:user_id/ |Get follow info|Post follow|X|Delete follow|
 |Ocr|/ocr/|X|Run text detection|X|X|
-
- 
+|Alarm|/alarm/:alarm_id/|X|Update specific alarm|X|X|
+||/alarm/|Get alarm|X|Updates alarm info|X|
 
 #### Implementation Plan
 
