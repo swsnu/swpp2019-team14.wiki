@@ -52,30 +52,18 @@ The functionality and the requirement for each page are as follows.
     * User can perform search using the search bar on the top of the page. If a search request is sent, the user will be redirected to the search page.
     * The page adopts infinite scroll. If reached the bottom, a constant amount of feeds (10 of them) will be fed to the page. 
  
-4. Search(‘/result/search=“keyword”/"page"‘'')
-    * If the search keyword is put in, the result will be shown in three sections: books, curations, users. Unless ‘More’ button is clicked, up to 3 articles will be shown for each section.  
-    * If ‘More’ button in book section is clicked, the user will be redirected to the book search page. (‘/result/search=“keyword”/book’)
-    * In the same manner, if ‘More’ button in curation or user section is clicked, the user will be redirected to the curation search page (‘/result/search=“keyword”/curation’) or the user search page (‘/result/search=“keyword”/user’) respectively.
-    * If a specific book cover is clicked, the user will be redirected to the book detail page (/book/:book_id). If a specific user profile picture is clicked, the user will be redirected to the user page (/page/:user_id), and if a specific curation is clicked, the user will be redirected to the curation detail page (/curation/:user_id/:curation_id).
+4. Search(‘/result/search=:keyword/:page‘)
+    * If the search keyword is put in, the result will be shown in three sections: books, users, curations. More results can be shown by clicking the pagination below.  
+    * If pagination button in book section is clicked, the user will be redirected to the corresponding paginated page. (‘/result/search=:keyword/:page’)
+    * If a specific book cover is clicked, the user will be redirected to the book detail page (/book/:book_id). If a specific user profile picture is clicked, the user will be redirected to the user page (/page/:user_id), and if a specific curation is clicked, the user will be redirected to the curation detail page (/curation/:curation_id).
     * The page adopts infinite scroll. If reached the bottom, a constant amount of feeds will be fed to the page. 
- 
-    1. Book search (‘/result/search=“keyword”/book)
-        * The result of book search is available only when the keyword in search is included in the title or the author.
-        * The page adopts infinite scroll. If reached the bottom, a constant amount of feeds will be fed to the page. 
- 
-    2. User search (/result/search=“keyword”/user)
-        * The users in whose ID or username the keyword is included will be in the result.
-        * The page adopts infinite scroll. If reached the bottom, a constant amount of feeds will be fed to the page. 
- 
-    3. Curation search (/result/search=“keyword”/curation)
-        * The curations in whose title the keyword is included will be in the result.
-        * The page adopts infinite scroll. If reached the bottom, a constant amount of feeds will be fed to the page. 
+    * The page has 3 tabs which represents book search results, curation search results, and user search results. Clicking a tab opens the tab to view the corresponding search results.
  
 5. Book detail (/book/:book_id/)
-    * On the upper part of the detail page is shown basic description on the book provided by DAUM API. (title, author, published date, publisher, issue number)
-    * On the lower right part of the page, where the description on the book resides, is shown the number of reviews.
-    * On the upper right part of the page, where the description on the book resides, is the library icon. If clicked, the list of library created by the user will be shown just next to it. If a library in the list is clicked, the book will be added to the library.
-    * On the lower part of the page, where the description on the book resides, are shown three tabs: short review, long review, phrase review.
+    * On the upper part of the detail page is shown basic description on the book provided by Kakao Book API. (title, author, published date, publisher, isbn)
+    * Right beneath the description part are 'create review' button, 'add to library' button, and 'like a book' button. Clicking 'create review' button will redirect the user to the corresponding create review page. Clicking 'add to library' button will pop up a modal where user can add the book to a library, or even create a new one if needed. Clicking 'like a book' button will 'like' the book and subscribe it.
+    * There are 4 tabs on the lower part of the page. They are Summary, Long Review, Short Review, and Phrase. Summary tab shows the summary information retrieved from the API. Long Review, Short Review, Phrase tab show the list of the corresponding reviews on the book.
+
     * In the short review, list of short review appears. Sorting in latest/most liked order is available. Short reviews are not truncated. Other people can click heart icon to ‘like’ the review.
     * If the short review is created by the user him/herself, edit/delete button will appear.
     * If short review write button is clicked, a dialog box will pop up, where text can be written. Clicking confirm button will complete the writing. Clicking edit button will trigger the same routine. Unless confirm button is clicked while editing, the result will not be applied. 
