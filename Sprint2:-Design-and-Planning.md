@@ -223,48 +223,44 @@ The relations between components are as follows.
 ![](https://github.com/swsnu/swpp2019-team14/blob/master/wiki/components_arrows.png)
  
 #### Backend Design
+** There were significant changes in the API design (especially urls and Article). Below is updated version: **
+
 | Model	| API            | GET      | POST     | PUT       | DELETE    |
 |-------|----------------|----------|----------|-----------|-----------|
-|User	|/user        | X        |Create new user|X|X|
-|	|/sign_in		| X |Log in      |X|X|
-|	|/sign_out		|Log out|X|X|X
-|	|/user/:id		|Get an specified user info|X|X|X
-| 	|/user/?searchWord=”key”|Get a specified users info|X|X|X
-|Book	|/book/:id|Get a  specified book|X|X|X
-|	|/book/?searchWord=”key”|Get book list by search word|X|X|X
-|Short Review|/review_short|X|Create a new short review|X|X
-|	|/review_short/:id|Get a specified short review|X|Edit a short review|Delete a short review
-||/review_short/:id/like|Get the number of likes|X|Like a short review|Unlike a short review
-||/review_short/?userID=”user_id”|Get short review list by user_id|X|X|X
-||/review_short/?bookID=”book_id”|Get short review list by book_id|X|X|X
-|Long Review|/review_long|X|Create a new long review|X|X
-||/review_long/:id|Get a specified long review|X|Edit a long review|Delete a long review
-||/review_long/:id/like|Get the number of likes|X|Like a long review|Unlike a long review
-||/review_long/?userID=”user_id”|Get long review list by user_id|X|X|X
-||/review_long/?bookID=”book_id”|Get long review list by book_id|X|X|X
-|Phrase|/review_phrase|X|Create a new phrase review|X|X
-||/review_phrase/:id|Get a specified phrase review|X|Edit a phrase review|Delete a phrase review
-||/review_phrase/:id/like|X|X|Like a phrase review|Unlike a phrase review
-||/review_phrase/?userID=”user_id”|Get phrase review list by user_id|X|X|X
-||/review_phrase/?book_ID=”book_id”|Get phrase review list by book_id|X|X|X
+|User	|/user/        | X        |Create new user|X|X|
+|       |/user/profile/|X|X|Change profile|X|
+|	|/sign_in/		| X |Log in      |X|X|
+|	|/sign_out/		|Log out|X|X|X
+|	|/user/:username/		|Get an specified user info|X|X|X
+| 	|/user/search/:keyword/ |Get a specified users info|X|X|X
+|Book	|/book/:id/|Get a  specified book|X|X|X
+|	|/book/:keyword/:page/ |Get book list by search word|X|X|X
+|Article|/article/|X|Create a new article|X|X
+||/article/:id/|Get a specified long review|X|Edit a long review|Delete a long review
+||/like/article/:article_id/|Get the likes info|X|Like a long review|Unlike a long review
+||/article/:username/ |Get article list by user_id|X|X|X
+||/article/:isbn/|Get article list by book_id|X|X|X
 |Curation|/curation|X|Create a new curation|X|X
 ||/curation/:id|Get a specified curation|X|Edit a curation|Delete a curation
-||/curation/:id/like|Get the number of likes|X|Like a curation|Unlike a curation
-||/curation/?searchWord=”key”|Get curation list by search word|X|X|X
-||/curation/?userID=”user_id”|Get curation list by user_id|X|X|X
-|Long Review Comment|/comment/long_review|X|Create a new comment|X|X
-||/comment/long_review/:id|Get a specified comment|X|Edit a comment|Delete a comment
-||/comment/long_review/?reviewID="review_id"|Get specified comments by review ID|X|X|X
-|Curation Comment|/comment/curation|X|Create a new comment|X|X
-||/comment/curation/:id|Get a specified comment|X|Edit a comment|Delete a comment
-||/comment/curation/?curationID="curation_id"|Get specified comments by curation ID|X|X|X
-|Library|/library|X|Create a new library|X|X
-||/library/:id|Get a specific library|X|Edit a library|Delete a library
-|Follow|/follow/|X|Follow a user|X|X
-|           |/follow/?follower=”follower_id”|Get a followee list of this follower|X|X|Delete a followee 
-|           |/follow/?followee=followee_id”|Get a follower list of this followee|X|X|X
+||/like/curation/:curation_id/|Get the likes info|X|Like a curation|Unlike a curation
+||/curation/search/:keyword/ |Search curation|X|X|X
+||/curation/:username/:page/|Get curation list by username|X|X|X
+||/curation/page/:page/|Get curation feed page|X|X|X
+|Article Comment|/comment/article/|X|Create a new comment|X|X
+||/comment/article/:comment_id/|Get a specified comment|X|Edit a comment|Delete a comment
+|Curation Comment|/comment/curation/|X|Create a new comment|X|X
+||/comment/curation/:comment_id/|Get a specified comment|X|Edit a comment|Delete a comment
+|Library|/libraries/|Get whole libraries|X|X|X
+||/library/:library_id|Get a specific library|Create a new library|Edit a library|Delete a library
+|        Follow   |/follow/:user_id/ |Get follow info|Post follow|X|Delete follow 
+|Ocr|/ocr/|X|Run text detection|X|X|
+
  
+
 #### Implementation Plan
+
+Below is the original plan for implementation. There were some changes during the process, but we were able to implement every basic feature we planned at first. 
+
 | page           | feature                                                      		| difficulties | time(mins) | sprint | person                 | Challenge |
 | -------------- | ---------------------------------------------------------------------------- | ------------ | ---------- | ------ | ---------------------- | --------- |
 | Signin	 | User can signin								| 0.5	       | 60	    | 2      | 최한결		      |		|
