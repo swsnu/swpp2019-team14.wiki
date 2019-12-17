@@ -86,44 +86,42 @@ The functionality and the requirement for each page are as follows.
     * Clicking ‘create a library’ button will pop up a modal where user can make a library, where an input to the library name and another modal button called 'Select book' resides. Clicking the 'Select book' button will again pop up another modal where user can search for books to add a book to the library the user is creating. Added books will be shown in the modal. If user wishes to delete a book from the library currently being created, user can simply click 'x' button.
     * Clicking a book cover from each library will trigger the user to be redirected to the following book detail page.
  
-8. Curation list for an user (page/:user_id/curation-list)
-    * Clicking ‘More’ in a curation will redirect the user to the corresponding curation detail.
-    * Clicking a book component will redirect the user to the corresponding book detail.
-    * There is an indicator on the number of ‘likes’.
- 
-9. Review list for an user (review/:user_id/)
-    * Component for books contains information on books (cover, text), button for adding to a library, number of reviews and average amount of ‘like’.
-    * Summary/short review/long review/phrase review are implemented as tabs. Each components are identical in format with a feed.
- 
 9. Review write (review/create/)
-    * Clicking ‘select book’ component will trigger a dialog box to pop up.
-    * In the dialog box are text input for title and text.
-    * Whether the review is a short review, long review, or a phrase review is determined by checking in a checkbox.
-    * Clicking ‘submit’ button will register the review. If nothing is written, an alert will pop up.
+    * Clicking ‘select book’ button will pop up a modal where user can search a book to write a review about.
+    * Whether the review is a short review, long review, or a phrase review is determined by checking in a radio.
+    * No blank title or blank content will be allowed.
+    * For long and short review, an indicator of current content length will appear. If short review is more than 140 characters or long review is less than 140 characters, the indicator will turn red. In this case, user can not submit the review.
+    * Users may make user of OCR feature by clicking 'extract text' button. This will trigger a modal pop-up. In the modal, user can upload an image file from which text will be extracted. User may copy it to the clipboard and write it to the content.
+    * Checking 'prevent spoiler' checkbox, which only exists in long and short review, will make the review with covered content unless mouse hovers on it. This will prevent readers from reading potential spoiler content.
+    * Clicking ‘submit’ button will register the review.
  
-10. Review edit (book/:book_id/:review_id/edit)
+10. Review edit (review/edit/:review_id/)
+    * The layout and features are identical to the review create, except that user may not re-select the book and the type of the review. 
     * Only long reviews can be edited here.
-    * All attributes are identical to review write, except that existing title and text are already in the text area.
+    * Title and content are already filled in.
  
-11. Review detail (book/:book_id/:review_id/)
-    * Only long reviews are the subject.
-    * There is a component dedicated to showing book information.
-    * The number of ‘like’ is shown.
+11. Review detail (review/:review_id/)
+    * Only long reviews are dealt with here.
+    * The title is shown at the top. Then user profile and the time when the review was created follow. Simple book information and content is the next.
+    * If the user is identical to the owner of the review, edit button and delete button will be shown.
+    * The number of ‘like’ and a button for it exist.
     * Component for comments is located in the lower part.
-    * For each comment, profile picture, user name, created time, content are shown. If either the picture or user name is clicked, the user will be redirected to the user page.
+    * For each comment, profile picture, user name, created time, content are shown. If either the picture or user name is clicked, the user will be redirected to the user page. If the user is identical to the comment owner, edit and delete buttons will appear.
  
-12. Curation list (/curation/)
-    * If ‘More’ button is clicked, the user will be redirected to the corresponding curation detail.
+12. Curation feed (/curation/)
+    * This page adopts infinite scroll.
     * If a book component is clicked, the user will be redirected to the corresponding book detail.
-    * As a shortened view, up to 3 books and comment for each book are shown.
-    * The number of ‘like’ is shown.
+    * For each curations, book covers will be automatically rotated in each 5 seconds.
+    * The title and the description of the curation are shown.
+    * The time when the curation was generated and the number of ‘like’ is shown for each curations.
  
 13. Curation write (/curation/create)
-    * There is a text input for the title.
-    * Clicking (+) triggers a dialog box to pop up.
-    * In the dialog box, clicking ‘my library’ will trigger the books in the library to be automatically added to the ‘added book’ list.
-    * Clicking ‘Books selected’ button will get the dialog box disappear and books in the list will be added underneath the title. Next to each books will be a text area where simple introduction comment can be written. 
-    * Clicking ‘submit’ button will submit the curation to the backend, and the user will be redirected to the corresponding curation detail. 
+    * There is a text input for the title and the description.
+    * Clicking 'select books' button triggers a modal to pop up.
+    * In the modal, user may add books to the curation to be created in 3 ways: by searching it directly, adding a whole library, and from the books the user previously liked. The tab for these exists in the leftmost part of the screen. The added books are shown in the right part of the screen, and clicking each book will remove it from the curation.
+    * Clicking ‘close’ button will add the books in the right part of the screen to the curation
+    * User may put in comment for each book, which serves as a short description on the book. User may leave this part untouched.
+    * Clicking ‘curation create’ button will submit the curation to the backend, and the user will be redirected to the corresponding curation detail. 
     * If nothing is written, clicking ‘submit’ will trigger nothing.
  
 14. Curation edit (/curation/:user_id/:curation_id/edit)
@@ -132,6 +130,7 @@ The functionality and the requirement for each page are as follows.
 15. Curation detail (/curation/:user_id/:curation_id)
     * Clicking a book cover will redirect the user to the corresponding book detail page. 
     * Clicking an user’s profile picture will redirect the user to the user page of the corresponding user.
+    * There is a component for the list of the comments for a curation. This works as the same of those in review detail page.
  
 #### Controller
 Following pictures are the controller design of our service. Here we have included most of the important features. Depending on the actual implementation, the details are subject to change, and it is possible that we add new controllers.
